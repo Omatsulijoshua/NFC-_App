@@ -9,7 +9,6 @@ import com.nfcbusinspector.data.repositories.ScanHistoryRepository
 import com.nfcbusinspector.domain.models.ActiveScanPhase
 import com.nfcbusinspector.domain.models.DeviceNfcCapabilityReport
 import com.nfcbusinspector.domain.models.NfcAvailabilityState
-import com.nfcbusinspector.nfc.NdefReadOutcome
 import com.nfcbusinspector.nfc.NfcCapabilityChecker
 import com.nfcbusinspector.nfc.NfcReaderController
 import com.nfcbusinspector.nfc.RawTagSnapshot
@@ -170,10 +169,9 @@ class ScanViewModel @Inject constructor(
     }
 
     /**
-     * Processes a pre-extracted [RawTagSnapshot] through the exact same debounced scan pipeline.
-     * Used for deterministic unit testing of repeated taps, tag removal, and unsupported tags.
+     * Processes a pre-extracted [RawTagSnapshot] through the debounced scan pipeline.
      */
-    fun processTagSnapshot(snapshot: RawTagSnapshot) {
+    internal fun processTagSnapshot(snapshot: RawTagSnapshot) {
         if (_uiState.value.completedScanId != null) return
         if (!isScanInFlight.compareAndSet(false, true)) return
 
@@ -244,21 +242,5 @@ class ScanViewModel @Inject constructor(
                 statusDetailMessage = message
             )
         }
-    }
-
-    /**
-     * Records a sample read-only ISO-DEP bus card observation through [TagTechnologyInspector]
-     * so developers can verify the diagnostic flow on devices/emulators when a physical card is not tapped.
-     */
-    fun recordDiagnosticDemoScan() {
-        val demoSnapshot = RawTagSnapshot(
-            uidBytes = byteArrayOf(0x04, 0xA2.toByte(), 0x5C, 0x91.toByte(), 0x33, 0x80.toByte(), 0x12),
-            techList = listOf("android.nfc.tech.NfcA", "android.nfc.tech.IsoDep"),
-            nfcAAtqa = byteArrayOf(0x03, 0x44),
-            nfcASak = 0x20,
-            isoDepHistoricalBytes = byteArrayOf(0x80.toByte(), 0x31, 0x80.toByte(), 0x65),
-            ndefOutcome = NdefReadOutcome(isNdefPresent = false)
-        )
-        processTagSnapshot(demoSnapshot)
     }
 }

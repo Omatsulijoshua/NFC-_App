@@ -39,7 +39,6 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -48,13 +47,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.platform.LocalContext
-import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.nfcbusinspector.domain.models.ActiveScanPhase
 import com.nfcbusinspector.domain.models.DeviceNfcCapabilityReport
 import com.nfcbusinspector.domain.models.NfcAvailabilityState
@@ -71,8 +70,6 @@ fun ScanScreen(
     uiState: ScanUiState,
     onCancelClick: () -> Unit,
     onScanCompleted: (String) -> Unit,
-    onRecordDemoScan: () -> Unit,
-    onSimulateError: () -> Unit,
     onRetryScan: () -> Unit,
     onScreenResumed: (Activity?) -> Unit = {},
     onScreenPausedOrDisposed: (Activity?) -> Unit = {},
@@ -244,48 +241,6 @@ fun ScanScreen(
             Spacer(modifier = Modifier.size(8.dp))
             Text("Cancel scan")
         }
-
-        // Diagnostic verification helper for inspecting UI flow when no physical card is tapped
-        OutlinedCard(
-            modifier = Modifier.fillMaxWidth(),
-            colors = CardDefaults.outlinedCardColors(
-                containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
-            )
-        ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(14.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                Text(
-                    text = "Developer Diagnostic Preview (No Hardware Required)",
-                    style = MaterialTheme.typography.titleMedium
-                )
-                Text(
-                    text = "Generate a sample read-only ISO-DEP bus card observation or test error handling.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    TextButton(
-                        onClick = onRecordDemoScan,
-                        modifier = Modifier.testTag("record_demo_scan_button")
-                    ) {
-                        Text("Inspect sample card")
-                    }
-                    TextButton(
-                        onClick = onSimulateError,
-                        modifier = Modifier.testTag("simulate_scan_error_button")
-                    ) {
-                        Text("Simulate tag loss")
-                    }
-                }
-            }
-        }
     }
 }
 
@@ -419,8 +374,6 @@ private fun ScanScreenPreview() {
             ),
             onCancelClick = {},
             onScanCompleted = {},
-            onRecordDemoScan = {},
-            onSimulateError = {},
             onRetryScan = {}
         )
     }

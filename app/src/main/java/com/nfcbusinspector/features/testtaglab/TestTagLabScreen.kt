@@ -75,8 +75,6 @@ fun TestTagLabScreen(
     onToggleAuthorizationConfirmation: (Boolean) -> Unit,
     onArmWriteClick: () -> Unit,
     onCancelArmedWriteClick: () -> Unit,
-    onSimulateTestTagWriteAndVerify: () -> Unit,
-    onSimulateTransitCardBlocked: () -> Unit,
     onScreenResumed: (Activity?) -> Unit = {},
     onScreenPausedOrDisposed: (Activity?) -> Unit = {},
     modifier: Modifier = Modifier
@@ -413,50 +411,6 @@ fun TestTagLabScreen(
                 OperationResultCard(result = opResult)
             }
         }
-
-        // Developer Lab Verification Simulator (Hardware-Free Verification)
-        item {
-            OutlinedCard(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.outlinedCardColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
-                )
-            ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Text(
-                        text = "Lab Verification Simulator (No Hardware Required)",
-                        style = MaterialTheme.typography.titleMedium
-                    )
-                    Text(
-                        text = "Test the NDEF write + read-back verification flow on a simulated blank NTAG215 tag, or verify that a detected ISO-DEP transit card is automatically blocked.",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        TextButton(
-                            onClick = onSimulateTestTagWriteAndVerify,
-                            modifier = Modifier.testTag("simulate_test_tag_write_button")
-                        ) {
-                            Text("Simulate NTAG215 Write & Verify")
-                        }
-                        TextButton(
-                            onClick = onSimulateTransitCardBlocked,
-                            modifier = Modifier.testTag("simulate_transit_card_blocked_button")
-                        ) {
-                            Text("Simulate Transit Card Block")
-                        }
-                    }
-                }
-            }
-        }
     }
 }
 
@@ -687,9 +641,7 @@ private fun TestTagLabScreenPreview() {
             onUpdateContent = {},
             onToggleAuthorizationConfirmation = {},
             onArmWriteClick = {},
-            onCancelArmedWriteClick = {},
-            onSimulateTestTagWriteAndVerify = {},
-            onSimulateTransitCardBlocked = {}
+            onCancelArmedWriteClick = {}
         )
     }
 }

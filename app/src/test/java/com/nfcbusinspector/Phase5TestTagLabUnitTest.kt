@@ -174,7 +174,7 @@ class Phase5TestTagLabUnitTest {
     }
 
     @Test
-    fun `TestTagLabViewModel requires explicit confirmation before writing and blocks transit cards`() = runTest {
+    fun `TestTagLabViewModel requires explicit confirmation before arming NDEF write`() = runTest {
         val checker = FakeNfcCapabilityChecker(NfcAvailabilityState.SUPPORTED_AND_ENABLED)
         val readerController = FakeNfcReaderController()
         val viewModel = TestTagLabViewModel(checker, readerController, engine)
@@ -182,22 +182,18 @@ class Phase5TestTagLabUnitTest {
         viewModel.selectMode(TestTagLabMode.WRITE_AND_VERIFY)
         assertThat(viewModel.uiState.value.userConfirmedAuthorizedTestTag).isFalse()
 
-        // Attempt write without checking confirmation box -> blocked
-        viewModel.simulateAuthorizedTestTagWriteAndVerify()
+        // Attempt to arm write without checking confirmation box -> blocked
+        viewModel.armWriteOperation()
+        assertThat(viewModel.uiState.value.isWriteArmedWaitingForTap).isFalse()
         assertThat(viewModel.uiState.value.lastOperationResult)
             .isInstanceOf(TestTagLabOperationResult.OperationBlocked::class.java)
 
-        // Check confirmation box and run authorized blank NTAG215 write + verify -> succeeds
+        // Check confirmation box and arm write -> armed and waiting for physical tag tap
         viewModel.setUserConfirmedAuthorizedTestTag(true)
-        viewModel.simulateAuthorizedTestTagWriteAndVerify()
-        val success = viewModel.uiState.value.lastOperationResult
-        assertThat(success).isInstanceOf(TestTagLabOperationResult.WriteAndVerifySuccess::class.java)
+        viewModel.armWriteOperation()
+        assertThat(viewModel.uiState.value.isWriteArmedWaitingForTap).isTrue()
 
-        // Simulate tapping an ISO-DEP bus card -> blocked even when confirmation is checked
-        viewModel.simulateTransitCardBlockedInLab()
-        val blockedTransit = viewModel.uiState.value.lastOperationResult
-        assertThat(blockedTransit).isInstanceOf(TestTagLabOperationResult.OperationBlocked::class.java)
-        assertThat((blockedTransit as TestTagLabOperationResult.OperationBlocked).reason)
-            .contains("never writes to third-party bus or smart cards")
+        viewModel.cancelArmedWrite()
+        assertThat(viewModel.uiState.value.isWriteArmedWaitingForTap).isFalse()
     }
 }

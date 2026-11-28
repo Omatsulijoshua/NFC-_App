@@ -20,7 +20,7 @@ enum class NfcAvailabilityState(
     ),
     UNSUPPORTED_HARDWARE(
         statusTitle = "NFC Unsupported",
-        statusDescription = "This device does not report NFC hardware capability. You can still inspect saved scan reports or run a diagnostic demo.",
+        statusDescription = "This device does not report NFC hardware capability. Use a physical NFC-capable Samsung or Android phone for card inspection.",
         canStartScan = false
     )
 }

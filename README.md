@@ -121,7 +121,6 @@ When a bus card is tapped against an Android phone, the NFC controller almost al
 2. **Scan Screen:**
    - Restrained pulsing NFC scan indicator and **Foreground Reader Mode: Active / Inactive** badge.
    - Card positioning guide for Samsung rear NFC antennas and **Cancel scan** button.
-   - Built-in **Developer Diagnostic Preview** helper for verifying the full inspection and error-handling flow without physical hardware.
 3. **Card Inspection Details Screen:**
    - Honest status banner (`"Technology identified; protected contents not inspected"` or `"Technology identified & public NDEF records read"`).
    - Masked UID (`04:A2:••:••`), UID byte length, random-UID indicator, and timestamp.

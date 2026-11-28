@@ -5,7 +5,6 @@ import android.nfc.Tag
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nfcbusinspector.domain.models.NfcAvailabilityState
-import com.nfcbusinspector.nfc.NdefReadOutcome
 import com.nfcbusinspector.nfc.NfcCapabilityChecker
 import com.nfcbusinspector.nfc.NfcReaderController
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -188,75 +187,6 @@ class TestTagLabViewModel @Inject constructor(
                     lastOperationResult = result
                 )
             }
-        }
-    }
-
-    /**
-     * Simulates writing and reading back on a compatible NTAG215 blank test tag for verification.
-     */
-    fun simulateAuthorizedTestTagWriteAndVerify() {
-        val state = _uiState.value
-        val eligibility = labEngine.evaluateWriteEligibility(
-            techList = listOf("android.nfc.tech.NfcA", "android.nfc.tech.MifareUltralight", "android.nfc.tech.Ndef"),
-            isNdefWritable = true,
-            maxCapacityBytes = 504,
-            requiredBytes = state.recordPreview.estimatedNdefMessageBytes,
-            userConfirmedAuthorizedTestTag = state.userConfirmedAuthorizedTestTag
-        )
-        val maskedUid = "04:E1:••:••:••:••:••"
-        val result = when (eligibility) {
-            is WriteEligibilityResult.BlockedExplicitConfirmationMissing ->
-                TestTagLabOperationResult.OperationBlocked(maskedUid, eligibility.reason)
-            is WriteEligibilityResult.BlockedSuspectedTransitOrNonNdefCard ->
-                TestTagLabOperationResult.OperationBlocked(maskedUid, eligibility.reason)
-            is WriteEligibilityResult.BlockedReadOnlyTag ->
-                TestTagLabOperationResult.OperationBlocked(maskedUid, eligibility.reason)
-            is WriteEligibilityResult.BlockedInsufficientCapacity ->
-                TestTagLabOperationResult.OperationBlocked(maskedUid, eligibility.reason)
-            is WriteEligibilityResult.EligibleForAuthorizedNdefWrite -> {
-                labEngine.verifyReadBackResult(
-                    maskedUid = maskedUid,
-                    preview = state.recordPreview,
-                    readBackOutcome = NdefReadOutcome(
-                        isNdefPresent = true,
-                        tagForumType = "NFC Forum Type 2 Tag",
-                        maxCapacityBytes = 504,
-                        isWritable = true,
-                        decodedRecords = listOf(state.recordPreview.expectedDecodedSummary)
-                    )
-                )
-            }
-        }
-        _uiState.update {
-            it.copy(
-                isWriteArmedWaitingForTap = false,
-                lastOperationResult = result
-            )
-        }
-    }
-
-    /**
-     * Simulates tapping a detected ISO-DEP transport card while in the Test Tag Lab to prove it is blocked.
-     */
-    fun simulateTransitCardBlockedInLab() {
-        val state = _uiState.value
-        val eligibility = labEngine.evaluateWriteEligibility(
-            techList = listOf("android.nfc.tech.NfcA", "android.nfc.tech.IsoDep"),
-            isNdefWritable = null,
-            maxCapacityBytes = null,
-            requiredBytes = state.recordPreview.estimatedNdefMessageBytes,
-            userConfirmedAuthorizedTestTag = true
-        )
-        val reason = (eligibility as? WriteEligibilityResult.BlockedSuspectedTransitOrNonNdefCard)?.reason
-            ?: "Write blocked: Third-party transit card detected."
-        _uiState.update {
-            it.copy(
-                isWriteArmedWaitingForTap = false,
-                lastOperationResult = TestTagLabOperationResult.OperationBlocked(
-                    maskedUid = "04:A2:••:••:••:••:••",
-                    reason = reason
-                )
-            )
         }
     }
 }

@@ -9,14 +9,10 @@ import com.nfcbusinspector.domain.models.DeviceNfcCapabilityReport
 import com.nfcbusinspector.domain.models.NfcAvailabilityState
 import com.nfcbusinspector.features.carddetails.CardDetailsScreen
 import com.nfcbusinspector.features.carddetails.CardDetailsUiState
-import com.nfcbusinspector.features.history.HistoryScreen
-import com.nfcbusinspector.features.history.HistoryUiState
 import com.nfcbusinspector.features.home.HomeScreen
 import com.nfcbusinspector.features.home.HomeUiState
 import com.nfcbusinspector.features.scan.ScanScreen
 import com.nfcbusinspector.features.scan.ScanUiState
-import com.nfcbusinspector.features.settings.SettingsScreen
-import com.nfcbusinspector.features.settings.SettingsUiState
 import com.nfcbusinspector.features.testtaglab.TestTagLabEngine
 import com.nfcbusinspector.features.testtaglab.TestTagLabMode
 import com.nfcbusinspector.features.testtaglab.TestTagLabScreen
@@ -125,8 +121,6 @@ class Phase1ScreensUiTest {
                     ),
                     onCancelClick = {},
                     onScanCompleted = {},
-                    onRecordDemoScan = {},
-                    onSimulateError = {},
                     onRetryScan = {}
                 )
             }
@@ -174,7 +168,7 @@ class Phase1ScreensUiTest {
     }
 
     @Test
-    fun historySettingsAndTestLabScreens_displayExpectedSafeguards() {
+    fun testLabScreen_displaysExpectedSafeguards() {
         val engine = TestTagLabEngine(NdefReader())
         val draft = TestTagRecordDraft(
             type = TestTagRecordType.TEXT,
@@ -196,9 +190,7 @@ class Phase1ScreensUiTest {
                     onUpdateContent = {},
                     onToggleAuthorizationConfirmation = {},
                     onArmWriteClick = {},
-                    onCancelArmedWriteClick = {},
-                    onSimulateTestTagWriteAndVerify = {},
-                    onSimulateTransitCardBlocked = {}
+                    onCancelArmedWriteClick = {}
                 )
             }
         }

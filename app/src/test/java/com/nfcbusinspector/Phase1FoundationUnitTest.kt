@@ -14,9 +14,11 @@ import com.nfcbusinspector.features.home.HomeViewModel
 import com.nfcbusinspector.features.scan.ScanViewModel
 import com.nfcbusinspector.features.settings.SettingsViewModel
 import com.nfcbusinspector.nfc.CardScanResult
+import com.nfcbusinspector.nfc.NdefReadOutcome
 import com.nfcbusinspector.nfc.NdefReader
 import com.nfcbusinspector.nfc.NfcCapabilityChecker
 import com.nfcbusinspector.nfc.NfcReaderController
+import com.nfcbusinspector.nfc.RawTagSnapshot
 import com.nfcbusinspector.nfc.ScanOutcomeStatus
 import com.nfcbusinspector.nfc.TagTechnologyInspector
 import com.nfcbusinspector.nfc.TechnologyCatalog
@@ -97,7 +99,7 @@ class Phase1FoundationUnitTest {
     }
 
     @Test
-    fun `ScanViewModel records read-only diagnostic observation with masked UID and honest status`() = runTest {
+    fun `ScanViewModel records read-only tag observation with masked UID and honest status`() = runTest {
         val checker = FakeNfcCapabilityChecker(NfcAvailabilityState.SUPPORTED_AND_ENABLED)
         val readerController = FakeNfcReaderController()
         val inspector = TagTechnologyInspector(NdefReader())
@@ -107,7 +109,14 @@ class Phase1FoundationUnitTest {
 
         assertThat(viewModel.uiState.value.phase).isEqualTo(ActiveScanPhase.WAITING_FOR_CARD)
 
-        viewModel.recordDiagnosticDemoScan()
+        val snapshot = RawTagSnapshot(
+            uidBytes = byteArrayOf(0x04, 0xA2.toByte(), 0x5C, 0x91.toByte(), 0x33, 0x80.toByte(), 0x12),
+            techList = listOf("android.nfc.tech.NfcA", "android.nfc.tech.IsoDep"),
+            nfcAAtqa = byteArrayOf(0x03, 0x44),
+            nfcASak = 0x20,
+            ndefOutcome = NdefReadOutcome(isNdefPresent = false)
+        )
+        viewModel.processTagSnapshot(snapshot)
         assertThat(viewModel.uiState.value.phase).isEqualTo(ActiveScanPhase.COMPLETE)
         val completedId = viewModel.uiState.value.completedScanId
         assertThat(completedId).isNotNull()
@@ -132,10 +141,14 @@ class Phase1FoundationUnitTest {
 
         val collectJob = backgroundScope.launch(testDispatcher) { historyViewModel.uiState.collect {} }
 
-        scanViewModel.recordDiagnosticDemoScan()
+        val snapshot = RawTagSnapshot(
+            uidBytes = byteArrayOf(0x04, 0xA2.toByte(), 0x5C, 0x91.toByte(), 0x33, 0x80.toByte(), 0x12),
+            techList = listOf("android.nfc.tech.NfcA", "android.nfc.tech.IsoDep")
+        )
+        scanViewModel.processTagSnapshot(snapshot)
         val firstId = scanViewModel.uiState.value.completedScanId!!
         scanViewModel.resetToWaiting()
-        scanViewModel.recordDiagnosticDemoScan()
+        scanViewModel.processTagSnapshot(snapshot)
 
         assertThat(historyViewModel.uiState.value.scans).hasSize(2)
 

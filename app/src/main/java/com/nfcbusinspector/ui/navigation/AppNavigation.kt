@@ -146,10 +146,6 @@ fun NfcBusInspectorAppShell(
                             popUpTo(NavRoutes.SCAN) { inclusive = true }
                         }
                     },
-                    onRecordDemoScan = viewModel::recordDiagnosticDemoScan,
-                    onSimulateError = {
-                        viewModel.reportScanError("TagLostException: Card removed from NFC RF field during read.")
-                    },
                     onRetryScan = viewModel::resetToWaiting,
                     onScreenResumed = viewModel::onScreenResumed,
                     onScreenPausedOrDisposed = viewModel::onScreenPausedOrDisposed,
@@ -195,8 +191,6 @@ fun NfcBusInspectorAppShell(
                     onToggleAuthorizationConfirmation = viewModel::setUserConfirmedAuthorizedTestTag,
                     onArmWriteClick = viewModel::armWriteOperation,
                     onCancelArmedWriteClick = viewModel::cancelArmedWrite,
-                    onSimulateTestTagWriteAndVerify = viewModel::simulateAuthorizedTestTagWriteAndVerify,
-                    onSimulateTransitCardBlocked = viewModel::simulateTransitCardBlockedInLab,
                     onScreenResumed = viewModel::onScreenResumed,
                     onScreenPausedOrDisposed = viewModel::onScreenPausedOrDisposed
                 )
