@@ -1,0 +1,22 @@
+# Android & Gradle build outputs
+.gradle/
+build/
+app/build/
+captures/
+.externalNativeBuild/
+.cxx/
+local.properties
+
+# Android Studio / IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Never commit signing keys or keystore credentials
+*.jks
+*.keystore
+keystore.properties
+signing.properties
+*.pk8
+*.pem
