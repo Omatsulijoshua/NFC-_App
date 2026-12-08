@@ -52,11 +52,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
+import com.nfctagworkbench.app.ads.AdMobManager
 import com.nfctagworkbench.app.ui.BannerTone
 import com.nfctagworkbench.app.ui.NfcHardwareStatus
 import com.nfctagworkbench.app.ui.OperationBanner
 import com.nfctagworkbench.app.ui.WorkbenchTab
 import com.nfctagworkbench.app.ui.WorkbenchViewModel
+import com.nfctagworkbench.app.ui.components.AdMobBanner
 import com.nfctagworkbench.app.ui.screens.HistoryScreen
 import com.nfctagworkbench.app.ui.screens.ReadScreen
 import com.nfctagworkbench.app.ui.screens.SettingsScreen
@@ -79,12 +81,14 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         nfcAdapter = NfcAdapter.getDefaultAdapter(this)
         refreshNfcStatus()
+        AdMobManager.requestConsentAndInitialize(this)
 
         setContent {
             NfcTagWorkbenchTheme {
                 WorkbenchAppScaffold(
                     viewModel = viewModel,
                     onOpenNfcSettings = ::openNfcSettings,
+                    onOpenAdPrivacyOptions = { AdMobManager.showPrivacyOptions(this) },
                     onCopyText = ::copyToClipboard,
                     onOpenUri = ::openExternalUri,
                     onShareJson = ::shareReportJson,
@@ -188,12 +192,14 @@ class MainActivity : ComponentActivity() {
 private fun WorkbenchAppScaffold(
     viewModel: WorkbenchViewModel,
     onOpenNfcSettings: () -> Unit,
+    onOpenAdPrivacyOptions: () -> Unit,
     onCopyText: (String, String) -> Unit,
     onOpenUri: (String) -> Unit,
     onShareJson: (DiagnosticReport) -> Unit,
     onShareText: (DiagnosticReport) -> Unit
 ) {
     val state by viewModel.uiState.collectAsState()
+    val privacyOptionsRequired by AdMobManager.privacyOptionsRequired.collectAsState()
 
     Scaffold(
         containerColor = WorkbenchColors.Canvas,
@@ -217,14 +223,17 @@ private fun WorkbenchAppScaffold(
             )
         },
         bottomBar = {
-            NavigationBar(containerColor = WorkbenchColors.Surface) {
-                WorkbenchTab.entries.forEach { tab ->
-                    NavigationBarItem(
-                        selected = state.selectedTab == tab,
-                        onClick = { viewModel.selectTab(tab) },
-                        icon = { Icon(tabIcon(tab), contentDescription = tab.label) },
-                        label = { Text(tab.label) }
-                    )
+            Column(modifier = Modifier.fillMaxWidth()) {
+                AdMobBanner()
+                NavigationBar(containerColor = WorkbenchColors.Surface) {
+                    WorkbenchTab.entries.forEach { tab ->
+                        NavigationBarItem(
+                            selected = state.selectedTab == tab,
+                            onClick = { viewModel.selectTab(tab) },
+                            icon = { Icon(tabIcon(tab), contentDescription = tab.label) },
+                            label = { Text(tab.label) }
+                        )
+                    }
                 }
             }
         }
@@ -277,10 +286,12 @@ private fun WorkbenchAppScaffold(
                     )
                     WorkbenchTab.SETTINGS -> SettingsScreen(
                         state = state,
+                        privacyOptionsRequired = privacyOptionsRequired,
                         onToggleMaskUid = viewModel::setMaskUidByDefault,
                         onToggleAutoSave = viewModel::setAutoSaveHistory,
                         onClearAllHistory = viewModel::clearAllHistory,
-                        onOpenNfcSettings = onOpenNfcSettings
+                        onOpenNfcSettings = onOpenNfcSettings,
+                        onOpenAdPrivacyOptions = onOpenAdPrivacyOptions
                     )
                 }
             }

@@ -40,10 +40,12 @@ import com.nfctagworkbench.diagnostic.DiagnosticSchemaConstants
 @Composable
 fun SettingsScreen(
     state: WorkbenchUiState,
+    privacyOptionsRequired: Boolean,
     onToggleMaskUid: (Boolean) -> Unit,
     onToggleAutoSave: (Boolean) -> Unit,
     onClearAllHistory: () -> Unit,
-    onOpenNfcSettings: () -> Unit
+    onOpenNfcSettings: () -> Unit,
+    onOpenAdPrivacyOptions: () -> Unit
 ) {
     var showWipeConfirm by remember { mutableStateOf(false) }
 
@@ -154,13 +156,21 @@ fun SettingsScreen(
                 shape = RoundedCornerShape(14.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text("Offline-First Privacy Policy", style = MaterialTheme.typography.titleMedium)
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("Privacy & Advertising Policy", style = MaterialTheme.typography.titleMedium)
                     Text(
-                        text = "NFC Tag Workbench operates 100% offline. It requests only the Android NFC hardware permission and does not request Internet access, location, contacts, or storage permissions. No telemetry, analytics, ads, or scan data are collected or transmitted. Data leaves your device only when you explicitly tap Export / Share. Wi-Fi passphrases written to your own NFC tags are redacted from history and exported reports.",
+                        text = "All NFC tag scanning, writing, clearing, and scan history stay strictly on your device. NFC Tag Workbench never uploads your tag metadata, UIDs, or Wi-Fi passphrases to any server, and masks UIDs by default.\n\nNetwork access is used solely by Google AdMob to display banner ads and manage regional ad consent (UMP). AdMob may process your Google Advertising ID, IP-derived approximate location, and ad interaction diagnostics under Google's Privacy Policy.",
                         style = MaterialTheme.typography.bodySmall,
                         color = WorkbenchColors.InkSecondary
                     )
+                    if (privacyOptionsRequired) {
+                        OutlinedButton(
+                            onClick = onOpenAdPrivacyOptions,
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text("Manage Ad Privacy Options")
+                        }
+                    }
                 }
             }
         }

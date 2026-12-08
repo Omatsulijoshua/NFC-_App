@@ -1,6 +1,6 @@
 # Google Play Console Store Listing Copy — NFC Tag Workbench
 
-Use the verified copy below when creating your app in Google Play Console.
+Use the verified copy below when configuring Google Play Console.
 
 ---
 
@@ -9,63 +9,53 @@ Use the verified copy below when creating your app in Google Play Console.
 - **Package ID (`applicationId`):** `com.omatsulijoshua.nfctagworkbench`
 - **Category:** `Tools`
 - **Default Language:** `English (United States)`
-- **Free / Paid:** Free (no ads, no in-app purchases)
+- **Free / Paid:** Free (contains banner ads via Google AdMob)
 
 ---
 
 ## Short Description (<= 80 chars)
 ```text
-Read, write, clear, and lock NFC cards & tags with offline NDEF diagnostics.
+Read, write, clear, and lock NFC cards & tags with NDEF diagnostics.
 ```
-*(76 characters)*
+*(68 characters)*
 
 ---
 
 ## Full Description (<= 4000 chars)
 ```text
-NFC Tag Workbench is a clean, offline-first utility for reading, writing, clearing, and permanently locking compatible 13.56 MHz NFC cards and tags.
-
-Built for everyday users, makers, IT teams, and developers working with NFC stickers, key fobs, smart business cards, Wi-Fi tags, and contactless cards.
+NFC Tag Workbench is a clean utility for reading, writing, clearing, and permanently locking compatible 13.56 MHz NFC cards and tags.
 
 KEY FEATURES
+• Read Compatible NFC Cards & Tags: Inspect public metadata (masked UID, UID byte length, tech classes, ATQA, SAK, capacity, writable/read-only state) and decode NDEF records (Text, URL, Wi-Fi, Phone, Email, vCard, MIME, External) with quick Copy and Open actions.
+• Write NDEF Records: Compose single or multi-record messages (Text, URL, Wi-Fi, Phone, Email, vCard) with live byte-size preview, capacity checks, overwrite confirmation, and automatic byte-for-byte read-back verification.
+• Clear / Erase Tags: Safely erase standard NDEF records on writable NFC tags with confirmation safeguards.
+• Lock Tags (Read-Only): Permanently lock writable NDEF tags with hardware protection and double confirmation.
+• Local History & Export: Store operation history privately on-device and export JSON or readable text via Share Sheet.
 
-• READ ANY COMPATIBLE NFC CARD OR TAG
-  Inspect public tag metadata including masked UID, UID byte length, NFC technologies (NfcA, NfcB, NfcV, NfcF, IsoDep, Ndef, NdefFormatable), ATQA, SAK, capacity, and writable/read-only state. Automatically decode standard NDEF records: Text, URLs, Wi-Fi credentials, Phone numbers, Email links, Contact cards (vCard), MIME, and External records with quick Copy and Open actions.
+PRIVACY & PERMISSIONS
+• NFC tag contents, scan history, and Wi-Fi passphrases written to tags never leave your device unless you tap Export / Share.
+• Tag UIDs are masked by default; Wi-Fi passphrases are redacted from history and exports.
+• Banner ads are served via Google AdMob with regional consent support (UMP).
 
-• WRITE NDEF RECORDS WITH VERIFICATION
-  Build single or multi-record NDEF messages for Text, URLs, Wi-Fi networks, Phone numbers, Email, and vCard Contacts. Preview exact estimated byte size before tapping, confirm overwrites, and rely on automatic byte-for-byte read-back verification after writing.
-
-• CLEAR / ERASE WRITABLE TAGS
-  Safely erase all standard NDEF records on writable NFC tags by writing an empty NDEF message, protected by confirmation prompts and automatic disarm after each tag.
-
-• LOCK TAGS (PERMANENT READ-ONLY)
-  Lock writable NDEF tags for public signage, posters, or business cards using hardware read-only protection, guarded by a double confirmation warning to prevent accidental locking.
-
-• OFFLINE HISTORY & DIAGNOSTIC EXPORT
-  Review past Read, Write, Clear, and Lock operations in private on-device history. Add optional labels and export clean JSON or readable plain-text reports via the Android Share Sheet.
-
-PRIVACY-FIRST & 100% OFFLINE
-• Zero Internet permission — no telemetry, no analytics, no ads.
-• Tag UIDs are masked by default in the UI, local history, and exports.
-• Wi-Fi passwords written to your tags are redacted from history and exported reports.
-
-SUPPORTED & UNSUPPORTED MEDIA
-• Supported: Standard 13.56 MHz NFC Forum NDEF tags and cards (NTAG213, NTAG215, NTAG216, MIFARE Ultralight, Type 1–5 NDEF), plus public metadata inspection for ISO 14443-A/B, ISO 15693, and FeliCa contactless cards.
-• Not supported: 125 kHz LF RFID tags, encrypted/protected smart card sector cracking, UID rewriting, or card cloning.
+SUPPORTED MEDIA
+• Supported: Standard 13.56 MHz NFC Forum NDEF tags/cards (NTAG213/215/216, MIFARE Ultralight, Type 1-5 NDEF) and public metadata on ISO 14443-A/B, ISO 15693, and FeliCa.
+• Not supported: 125 kHz LF RFID, encrypted sector cracking, UID rewriting, or card cloning.
 ```
 
 ---
 
-## Play Console Form Quick Answers
+## Play Console Declaration Answers (With AdMob)
 
 | Section | Recommended Value |
 | --- | --- |
-| **Privacy Policy URL** | `https://omatsulijoshua.github.io/NFC-_App/privacy-policy.html` *(after enabling GitHub Pages on `main` → `/docs`)* |
-| **Data Safety — Collect or share user data?** | **No** (app requests zero `INTERNET` permission; all history is local on-device only) |
-| **Ads** | No, my app does not contain ads |
-| **App Access** | All functionality is available without special access / login |
-| **Content Rating (IARC)** | Utility / Tool — Everyone (no violence, UGC, location sharing, or social features) |
-| **Target Audience** | 13+ or 18+ (general utility — avoids Families Policy review overhead) |
+| **Privacy Policy URL** | `https://omatsulijoshua.github.io/NFC-_App/privacy-policy.html` |
+| **Ads** | **Yes, my app contains ads** |
+| **Advertising ID** | **Yes** (`Advertising or marketing`, `Analytics`, `Fraud prevention, security, and compliance`) |
+| **Data Safety** | **Yes** — Google Mobile Ads SDK collects/shares **Device or other IDs (Advertising ID)**, **Approximate location** (IP-derived), **App activity (App interactions)**, and **App info and performance (Diagnostics/Crash logs)** for Advertising/Marketing, Analytics, and Fraud prevention; encrypted in transit. |
+| **App Access** | All functionality available without special access / login |
+| **Content Rating (IARC)** | `All Other App Types` (`Everyone` / `3+`) |
+| **Target Audience** | `13-15`, `16-17`, `18 and over` |
+| **Trader Status** | `No, my trader status does not apply to this app` |
 
 ---
 
@@ -76,5 +66,5 @@ Initial release of NFC Tag Workbench:
 • Write single or multi-record NDEF messages with byte-size preview and read-back verification
 • Clear / erase writable NDEF tags with confirmation safeguards
 • Permanently lock writable NDEF tags (make read-only) with double confirmation
-• Offline scan history with JSON & plain-text export and zero Internet permission
+• Local scan history with JSON & plain-text export and AdMob banner integration
 ```

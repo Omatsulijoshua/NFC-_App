@@ -17,12 +17,11 @@ Designed for **all compatible 13.56 MHz NFC cards and tags** — including NFC s
   - Safely erase standard NDEF records on writable NFC cards and tags by writing an empty NDEF message with confirmation safeguards and empty-state verification.
 - **Lock Tag (Permanent Read-Only):**
   - Permanently lock writable NDEF tags (`makeReadOnly`) for public signage, posters, or business cards, protected by a **double confirmation warning**.
-- **Offline Scan History & Export:**
+- **On-Device History & Export:**
   - Private on-device SQLite history with operation filters (`Read`, `Write`, `Clear`, `Lock`), optional user tag labels, and one-tap **JSON (`nfc_tag_diagnostic` v`1.0.0`)** or **Readable Text** export via the Android Share Sheet.
-- **Privacy-First & Play Store Ready:**
-  - **Zero `INTERNET` permission** — 100% offline, zero analytics, zero ads.
-  - UIDs masked by default (`C2:A6:••:••`) in UI, history, and exports.
-  - Wi-Fi passphrases written to tags are redacted from local logs and exported reports.
+- **Privacy Safeguards & AdMob Banner Ads:**
+  - All NFC tag inspection and history remain local on-device; tag UIDs are masked by default (`C2:A6:••:••`), and Wi-Fi passphrases written to tags are redacted from history and exports.
+  - Displays anchored adaptive banner ads via **Google AdMob** with **UMP** regional consent support (debug builds automatically use Google's official test ad unit ID).
 
 ---
 
@@ -37,7 +36,7 @@ Designed for **all compatible 13.56 MHz NFC cards and tags** — including NFC s
 
 ```text
 ├── android/
-│   ├── app/                  # Jetpack Compose + Material 3 Play Store Android app
+│   ├── app/                  # Jetpack Compose + Material 3 Play Store Android app (with AdMob)
 │   └── core-diagnostic/      # Shared Kotlin diagnostic schema, validator, NDEF codec & tests
 ├── windows/
 │   ├── NfcWorkbench.sln      # C# / .NET solution
@@ -45,19 +44,10 @@ Designed for **all compatible 13.56 MHz NFC cards and tags** — including NFC s
 │   └── tests/                # xUnit contract & privacy test suite
 ├── shared-contracts/
 │   └── diagnostic-schema/    # Versioned JSON schema (1.0.0) & cross-platform test fixtures
-├── play-store-assets/        # 512x512 icon, 1024x500 feature graphic & Play Console copy
+├── play-store-assets/        # 512x512 icon, 1024x500 banner, Galaxy S8 screenshots & Play Console copy
 ├── scripts/                  # Signed Play Store AAB build helper
 └── docs/                     # Architecture, compatibility matrix, Privacy Policy & Play Store guide
 ```
-
----
-
-## Google Play Store Readiness
-
-- **Application ID:** `com.omatsulijoshua.nfctagworkbench` (`minSdk 26`, `targetSdk 35`)
-- **Privacy Policy (GitHub Pages):** Enable GitHub Pages (`main` → `/docs`) for `https://omatsulijoshua.github.io/NFC-_App/privacy-policy.html`
-- **Store Graphics & Listing Copy:** Ready in [`play-store-assets/`](play-store-assets/STORE_LISTING_COPY.md)
-- **Signed Release Helper:** Copy `android/keystore.properties.example` to `android/keystore.properties` (gitignored) and run `.\scripts\build-playstore-release.ps1`
 
 ---
 
@@ -76,4 +66,4 @@ Set-Location android
 dotnet test windows\NfcWorkbench.sln
 ```
 
-See [docs/PLAY_STORE_RELEASE_GUIDE.md](docs/PLAY_STORE_RELEASE_GUIDE.md) for upload keystore configuration, Play Store Data Safety answers, and `.aab` publishing steps.
+See [docs/PLAY_STORE_RELEASE_GUIDE.md](docs/PLAY_STORE_RELEASE_GUIDE.md) for upload keystore configuration, Play Console Ads/Data Safety steps, and `.aab` publishing instructions.

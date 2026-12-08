@@ -26,7 +26,8 @@ The app **must never** implement:
 
 ## 3. Privacy & Google Play Data Safety Posture
 
-- **Offline-First / Zero Network Permission:** The Android app does **not** request `android.permission.INTERNET` or `ACCESS_NETWORK_STATE`. No data leaves the device unless the user explicitly exports/shares a report via the Android Share Sheet.
+- **Local-Only NFC Processing:** All NFC tag scans, NDEF parsing, and SQLite history stay strictly on-device. NFC tag contents never leave the device unless the user explicitly exports/shares a report via the Android Share Sheet.
+- **Advertising & Consent (Google AdMob + UMP):** Network permissions (`INTERNET`, `ACCESS_NETWORK_STATE`) and `com.google.android.gms.permission.AD_ID` are used strictly by Google AdMob to display banner ads and handle regional UMP consent. Debug builds use Google's official test ad unit ID.
 - **UID Masking by Default:** Tag UIDs are masked by default (`C2:A6:••:••`) in UI, local history, logs, and exported JSON/text reports. Raw UIDs are excluded from exported diagnostic reports by default.
 - **No Sensitive Credential Persistence:** When a user writes a Wi-Fi NDEF record to their own physical NFC tag, the Wi-Fi passphrase is encoded directly to the tag and **redacted/excluded** from local scan history and exported reports.
 - **No PII or Secret Fields in Schema:** Both Android and Windows validators reject forbidden metadata keys (passwords, secrets, private keys, payment keys, cardholder PII, fabricated balances).
