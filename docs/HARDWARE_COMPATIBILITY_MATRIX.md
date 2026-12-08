@@ -12,7 +12,7 @@ Verification labels:
 
 | Target Device / Reader | Platform / OS | Connection & API | ISO 14443 / NFC Forum Support | NDEF Read / Write / Clear / Lock | Status |
 | --- | --- | --- | --- | --- | --- |
-| **Android NFC Smartphones** (e.g., Samsung Galaxy S8 `SM-G950F`, Pixel, modern Android devices) | Android 8.0+ (API 26–35) | Built-in Android `NfcAdapter` foreground reader mode | ISO 14443 Type A & B, ISO 15693 (`NfcV`), FeliCa (`NfcF`), ISO-DEP (`IsoDep`), MIFARE Ultralight/NTAG | Full NDEF Read, Write, Clear, and Lock (where supported by tag) | **Verified (Docs & Build — On-Device Test Pending)** |
+| **Android NFC Smartphones** (e.g., Samsung Galaxy S8 `SM-G950F`, Pixel, modern Android devices) | Android 8.0+ (API 26–36) | Built-in Android `NfcAdapter` foreground reader mode | ISO 14443 Type A & B, ISO 15693 (`NfcV`), FeliCa (`NfcF`), ISO-DEP (`IsoDep`), MIFARE Ultralight/NTAG | Full NDEF Read, Write, Clear, and Lock (where supported by tag) | **Verified (Docs & Build — On-Device Test Pending)** |
 | **ACS ACR1552U-M1** (USB-A) / **ACR1552U-MF** (USB-C) | Windows 10 / 11 (x64) | USB 2.0 Full Speed, CCID / Windows PC/SC (`winscard.dll`) | 13.56 MHz: ISO 14443 A/B, ISO 15693, ISO 18092 NFC, FeliCa, NFC Tags Types 1–4, MIFARE | Documented PC/SC contactless read/write on standard tags | **Verified (Docs Only — Hardware Pending)** |
 | **ACS ACR1552U** (via USB OTG) | Android (USB Host) | Android USB OTG + Official ACS Android Library | Documented by ACS for Android 3.1+ | Conditional on exact SDK & OTG power testing | **Unverified (Hardware & SDK Pending)** |
 | **Contact-Only Smart Card Readers** (e.g., Alcorlink USB Smart Card Reader) | Windows | USB ISO 7816 Contact Slot | None (no 13.56 MHz antenna) | None | **Unsupported** |
@@ -37,7 +37,7 @@ Verification labels:
 
 | Hardware Test | Status |
 | --- | --- |
-| Install & launch debug APK / release AAB on physical Android NFC device (API 26–35) | **Pending** |
+| Install & launch debug APK / release AAB on physical Android NFC device (API 26–36) | **Pending** |
 | Read NDEF Text, URL, Wi-Fi, Phone, Email, vCard on physical NTAG215 tag | **Pending** |
 | Write NDEF message & verify automatic read-back on physical NTAG215 tag | **Pending** |
 | Clear / Erase writable NTAG tag & verify empty state | **Pending** |

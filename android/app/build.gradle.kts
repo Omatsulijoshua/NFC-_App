@@ -15,14 +15,14 @@ val keystoreProps = Properties().apply {
 
 android {
     namespace = "com.nfctagworkbench.app"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.omatsulijoshua.nfctagworkbench"
         minSdk = 26
-        targetSdk = 35
-        versionCode = 1
-        versionName = "1.0.0"
+        targetSdk = 36
+        versionCode = 2
+        versionName = "1.0.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         manifestPlaceholders["admobAppId"] = "ca-app-pub-3049300561479903~3156850526"
@@ -52,6 +52,9 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
+            ndk {
+                debugSymbolLevel = "FULL"
+            }
             buildConfigField("String", "ADMOB_BANNER_UNIT_ID", "\"ca-app-pub-3049300561479903/4187181969\"")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),

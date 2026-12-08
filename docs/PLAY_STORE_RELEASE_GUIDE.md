@@ -4,7 +4,7 @@
 
 - **App Name:** NFC Tag Workbench
 - **Application ID (`applicationId`):** `com.omatsulijoshua.nfctagworkbench` *(permanent once uploaded to Play Console)*
-- **SDK Levels:** `minSdk = 26` (Android 8.0+), `compileSdk = 35`, `targetSdk = 35` (Android 15 — meets Play Store target API requirement)
+- **SDK Levels:** `minSdk = 26` (Android 8.0+), `compileSdk = 36`, `targetSdk = 36` (Android 16 — meets Play Store target API requirement)
 - **Permissions:** `android.permission.NFC` (tag interaction) plus `INTERNET`, `ACCESS_NETWORK_STATE`, and `com.google.android.gms.permission.AD_ID` (used by Google AdMob banner ads and UMP consent)
 - **Hardware Filter:** `<uses-feature android:name="android.hardware.nfc" android:required="true" />`
 

@@ -4,7 +4,7 @@
 
 **Product Name:** NFC Tag Workbench  
 **Platforms:**
-- **Android (Primary — Google Play Store Release):** General-purpose NFC Tag Reader, Writer, Eraser (Clear), Permanent Locker, and Diagnostic Inspector built with Kotlin, Jetpack Compose, and Material 3 (`minSdk = 26`, `compileSdk = 35`, `targetSdk = 35`).
+- **Android (Primary — Google Play Store Release):** General-purpose NFC Tag Reader, Writer, Eraser (Clear), Permanent Locker, and Diagnostic Inspector built with Kotlin, Jetpack Compose, and Material 3 (`minSdk = 26`, `compileSdk = 36`, `targetSdk = 36`).
 - **Windows (Companion Desktop Suite):** C# / .NET diagnostic suite for external USB PC/SC NFC readers (such as ACS ACR1552U) sharing the exact same versioned JSON diagnostic contract (`nfc_tag_diagnostic` v`1.0.0`).
 
 **Core Capabilities:**
