@@ -45,8 +45,19 @@ Designed for **all compatible 13.56 MHz NFC cards and tags** — including NFC s
 │   └── tests/                # xUnit contract & privacy test suite
 ├── shared-contracts/
 │   └── diagnostic-schema/    # Versioned JSON schema (1.0.0) & cross-platform test fixtures
-└── docs/                     # Architecture, compatibility matrix, security & Play Store release guide
+├── play-store-assets/        # 512x512 icon, 1024x500 feature graphic & Play Console copy
+├── scripts/                  # Signed Play Store AAB build helper
+└── docs/                     # Architecture, compatibility matrix, Privacy Policy & Play Store guide
 ```
+
+---
+
+## Google Play Store Readiness
+
+- **Application ID:** `com.omatsulijoshua.nfctagworkbench` (`minSdk 26`, `targetSdk 35`)
+- **Privacy Policy (GitHub Pages):** Enable GitHub Pages (`main` → `/docs`) for `https://omatsulijoshua.github.io/NFC-_App/privacy-policy.html`
+- **Store Graphics & Listing Copy:** Ready in [`play-store-assets/`](play-store-assets/STORE_LISTING_COPY.md)
+- **Signed Release Helper:** Copy `android/keystore.properties.example` to `android/keystore.properties` (gitignored) and run `.\scripts\build-playstore-release.ps1`
 
 ---
 

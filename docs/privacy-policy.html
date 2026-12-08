@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — NFC Tag Workbench</title>
+  <style>
+    :root {
+      --bg: #f5f7f5;
+      --card: #ffffff;
+      --border: #d8e0da;
+      --ink: #16201b;
+      --muted: #4d5c54;
+      --accent: #176948;
+      --accent-soft: #e5f3ec;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      padding: 32px 16px;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.82rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 { margin: 0 0 8px; font-size: 1.75rem; }
+    h2 { margin-top: 28px; font-size: 1.15rem; color: var(--ink); border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    p, li { color: var(--muted); font-size: 0.96rem; }
+    strong { color: var(--ink); }
+    code { background: var(--bg); padding: 2px 6px; border-radius: 4px; font-size: 0.88rem; color: var(--ink); }
+    footer { margin-top: 32px; font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 16px; }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="badge">100% Offline • Zero Data Collection</span>
+    <h1>Privacy Policy — NFC Tag Workbench</h1>
+    <p><strong>Package ID:</strong> <code>com.omatsulijoshua.nfctagworkbench</code><br />
+       <strong>Effective Date:</strong> December 8, 2026</p>
+
+    <h2>1. Overview</h2>
+    <p><strong>NFC Tag Workbench</strong> is an offline utility for reading, writing, clearing, and locking compatible 13.56 MHz NFC cards and tags. We do not collect, transmit, sell, or share personal information or scan data.</p>
+
+    <h2>2. Data Collection &amp; Network Access</h2>
+    <ul>
+      <li><strong>No Internet Permission:</strong> The Android application does not request <code>android.permission.INTERNET</code> or network access permissions.</li>
+      <li><strong>No Analytics, Telemetry, or Ads:</strong> The app contains no third-party advertising SDKs, crash-reporting trackers, or behavioral analytics.</li>
+      <li><strong>NFC Hardware Only:</strong> The app requests only <code>android.permission.NFC</code> to interact with NFC cards and tags while the app is open in the foreground.</li>
+    </ul>
+
+    <h2>3. Local On-Device Storage &amp; Privacy Safeguards</h2>
+    <ul>
+      <li><strong>Local Scan History:</strong> If enabled in Settings, scan and operation records are stored exclusively in private on-device SQLite storage.</li>
+      <li><strong>UID Masking by Default:</strong> Tag UIDs are masked by default (e.g., <code>C2:A6:••:••</code>) in the interface, local history, and exported reports.</li>
+      <li><strong>Wi-Fi Credential Redaction:</strong> When you write a Wi-Fi NDEF record to your own NFC tag, the Wi-Fi passphrase is written directly to the physical tag and is redacted from local scan history and exported reports.</li>
+      <li><strong>User-Controlled Export &amp; Deletion:</strong> Data leaves your device only when you explicitly choose <em>Export JSON</em> or <em>Export Text</em> via the Android Share Sheet. You can delete individual history entries or clear all local history at any time from Settings.</li>
+    </ul>
+
+    <h2>4. Children's Privacy</h2>
+    <p>Because NFC Tag Workbench collects no user data and operates completely offline, it does not knowingly collect personal information from anyone, including children.</p>
+
+    <h2>5. Changes &amp; Contact</h2>
+    <p>Updates to this policy will be posted on this page with an updated effective date. For privacy questions or support, please open an issue on the project repository: <a href="https://github.com/Omatsulijoshua/NFC-_App">github.com/Omatsulijoshua/NFC-_App</a>.</p>
+
+    <footer>NFC Tag Workbench — Offline-first NFC utility.</footer>
+  </main>
+</body>
+</html>
