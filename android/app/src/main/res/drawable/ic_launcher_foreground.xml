@@ -1,0 +1,34 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Crisp geometric NFC tag card frame -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M34,30L74,30A6,6 0,0 1,80 36L80,72A6,6 0,0 1,74 78L34,78A6,6 0,0 1,28 72L28,36A6,6 0,0 1,34 30Z"
+        android:strokeWidth="4"
+        android:strokeColor="#F4FBF7" />
+    <!-- RF wave arcs -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M43,63C40,58 40,50 43,45"
+        android:strokeWidth="3.8"
+        android:strokeColor="#6EE7B7"
+        android:strokeLineCap="round" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M51,67C46,59 46,49 51,41"
+        android:strokeWidth="3.8"
+        android:strokeColor="#F4FBF7"
+        android:strokeLineCap="round" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M60,71C53,61 53,47 60,37"
+        android:strokeWidth="3.8"
+        android:strokeColor="#F4FBF7"
+        android:strokeLineCap="round" />
+    <path
+        android:fillColor="#6EE7B7"
+        android:pathData="M68,54m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0" />
+</vector>

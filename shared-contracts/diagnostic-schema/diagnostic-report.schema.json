@@ -1,0 +1,292 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nfctagworkbench.app/schemas/nfc_tag_diagnostic/1.0.0/diagnostic-report.schema.json",
+  "title": "NFC Tag Diagnostic Report",
+  "description": "Versioned cross-platform NFC tag diagnostic and operation report shared by Android (Kotlin) and Windows (C#) for NFC Tag Workbench. Excludes raw UIDs by default and forbids secrets, credentials, payment data, and cardholder PII.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "reportType",
+    "scanId",
+    "capturedAtUtc",
+    "platform",
+    "appVersion",
+    "host",
+    "reader",
+    "nfcState",
+    "card",
+    "ndef",
+    "readOperationsPerformed",
+    "errorsAndLimitations",
+    "compatibilityAssessment",
+    "authorizationContext"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0",
+      "description": "Exact semantic version of the diagnostic report schema."
+    },
+    "reportType": {
+      "type": "string",
+      "const": "nfc_tag_diagnostic"
+    },
+    "scanId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "Unique identifier for this single scan or tag operation record."
+    },
+    "capturedAtUtc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,9})?Z$",
+      "description": "ISO-8601 UTC timestamp ending in Z."
+    },
+    "platform": {
+      "type": "string",
+      "enum": ["android", "windows"]
+    },
+    "appVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "host": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["osName", "osVersion"],
+      "properties": {
+        "osName": { "type": "string", "minLength": 1 },
+        "osVersion": { "type": "string", "minLength": 1 },
+        "apiLevel": { "type": ["integer", "null"], "minimum": 1 },
+        "deviceManufacturer": { "type": ["string", "null"] },
+        "deviceModel": { "type": ["string", "null"] },
+        "architecture": { "type": ["string", "null"] }
+      }
+    },
+    "reader": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "connectionMode", "isConnected"],
+      "properties": {
+        "source": {
+          "type": "string",
+          "enum": ["android_builtin_nfc", "windows_pcsc", "android_external_usb", "mock"]
+        },
+        "readerName": { "type": ["string", "null"] },
+        "readerModel": { "type": ["string", "null"] },
+        "firmwareVersion": { "type": ["string", "null"] },
+        "connectionMode": {
+          "type": "string",
+          "enum": ["builtin", "usb_pcsc", "usb_otg", "bluetooth", "simulated", "none"]
+        },
+        "isConnected": { "type": "boolean" }
+      }
+    },
+    "nfcState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hardwareSupported", "enabled", "pcscServiceStatus", "scanMode"],
+      "properties": {
+        "hardwareSupported": { "type": "boolean" },
+        "enabled": { "type": "boolean" },
+        "pcscServiceStatus": {
+          "type": "string",
+          "enum": ["running", "stopped", "unavailable", "not_applicable"]
+        },
+        "scanMode": {
+          "type": "string",
+          "enum": ["foreground_reader_mode", "pcsc_session", "simulated", "unavailable"]
+        }
+      }
+    },
+    "card": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cardDetected",
+        "uidMasked",
+        "uidByteLength",
+        "rawUidIncluded",
+        "rawUid",
+        "userCardLabel",
+        "technologies",
+        "publicMetadata"
+      ],
+      "properties": {
+        "cardDetected": { "type": "boolean" },
+        "uidMasked": {
+          "type": ["string", "null"],
+          "description": "Privacy-masked UID string (e.g., C2:A6:••:••)."
+        },
+        "uidByteLength": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "maximum": 32
+        },
+        "rawUidIncluded": {
+          "type": "boolean",
+          "default": false,
+          "description": "Must be false under default privacy policy."
+        },
+        "rawUid": {
+          "type": ["string", "null"],
+          "description": "Must be null unless explicitly opted in outside default privacy policy."
+        },
+        "userCardLabel": {
+          "type": ["string", "null"],
+          "maxLength": 120,
+          "description": "Optional user-entered tag label stored separately from UID."
+        },
+        "technologies": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "publicMetadata": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "atqaHex": { "type": ["string", "null"] },
+            "sakHex": { "type": ["string", "null"] },
+            "atrHex": { "type": ["string", "null"] },
+            "protocol": { "type": ["string", "null"] },
+            "reportedMemoryBytes": { "type": ["integer", "null"], "minimum": 0 },
+            "reportedSectorCount": { "type": ["integer", "null"], "minimum": 0 },
+            "historicalBytesHex": { "type": ["string", "null"] },
+            "additionalObservedFields": {
+              "type": "object",
+              "additionalProperties": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "ndef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "records"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "readable",
+            "empty",
+            "ndef_formatable_no_public_ndef",
+            "not_supported",
+            "not_attempted",
+            "error"
+          ]
+        },
+        "isWritableFlag": { "type": ["boolean", "null"] },
+        "maxSizeBytes": { "type": ["integer", "null"], "minimum": 0 },
+        "records": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["tnf", "type", "payloadByteLength"],
+            "properties": {
+              "tnf": { "type": "string", "minLength": 1 },
+              "type": { "type": "string" },
+              "id": { "type": ["string", "null"] },
+              "payloadByteLength": { "type": "integer", "minimum": 0 },
+              "decodedPreview": { "type": ["string", "null"] },
+              "languageCode": { "type": ["string", "null"] }
+            }
+          }
+        }
+      }
+    },
+    "readOperationsPerformed": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "operationId",
+          "description",
+          "standardOrApi",
+          "succeeded",
+          "protectedAccessAttempted",
+          "writeAttempted"
+        ],
+        "properties": {
+          "operationId": { "type": "string", "minLength": 1 },
+          "description": { "type": "string", "minLength": 1 },
+          "standardOrApi": { "type": "string", "minLength": 1 },
+          "succeeded": { "type": "boolean" },
+          "protectedAccessAttempted": { "type": "boolean" },
+          "writeAttempted": { "type": "boolean" }
+        }
+      }
+    },
+    "errorsAndLimitations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "severity", "message"],
+        "properties": {
+          "code": { "type": "string", "minLength": 1 },
+          "severity": { "type": "string", "enum": ["info", "warning", "error"] },
+          "message": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "compatibilityAssessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "cardDetectionSucceeded",
+        "publicContentReadable",
+        "protectedContentAccessible",
+        "writeEligibleInTestLab",
+        "summary",
+        "observedBasis"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "detected_public_metadata_only",
+            "ndef_readable",
+            "blank_test_tag_candidate",
+            "read_only_locked",
+            "unsupported_or_no_card",
+            "error"
+          ]
+        },
+        "cardDetectionSucceeded": { "type": "boolean" },
+        "publicContentReadable": { "type": "boolean" },
+        "protectedContentAccessible": { "type": "boolean" },
+        "writeEligibleInTestLab": { "type": "boolean" },
+        "summary": { "type": "string", "minLength": 1 },
+        "observedBasis": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "authorizationContext": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "operatorAuthorized", "disclaimer"],
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "read_only_inspection",
+            "ndef_write_verified",
+            "ndef_erase_verified",
+            "ndef_lock_verified"
+          ]
+        },
+        "operatorAuthorized": { "type": "boolean" },
+        "disclaimer": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

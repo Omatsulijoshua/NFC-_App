@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "1.0.0",
+  "reportType": "nfc_tag_diagnostic",
+  "scanId": "fixture-android-blank-test-tag-ndef-001",
+  "capturedAtUtc": "2026-12-08T00:02:00Z",
+  "platform": "android",
+  "appVersion": "1.0.0",
+  "host": {
+    "osName": "Android",
+    "osVersion": "14",
+    "apiLevel": 34,
+    "deviceManufacturer": "Generic",
+    "deviceModel": "NFC-Phone",
+    "architecture": "arm64-v8a"
+  },
+  "reader": {
+    "source": "android_builtin_nfc",
+    "readerName": "Built-in Android NFC Controller",
+    "readerModel": null,
+    "firmwareVersion": null,
+    "connectionMode": "builtin",
+    "isConnected": true
+  },
+  "nfcState": {
+    "hardwareSupported": true,
+    "enabled": true,
+    "pcscServiceStatus": "not_applicable",
+    "scanMode": "foreground_reader_mode"
+  },
+  "card": {
+    "cardDetected": true,
+    "uidMasked": "04:A1:••:••:••:••:••",
+    "uidByteLength": 7,
+    "rawUidIncluded": false,
+    "rawUid": null,
+    "userCardLabel": "Office Desk Sticker — NTAG215",
+    "technologies": [
+      "android.nfc.tech.NfcA",
+      "android.nfc.tech.MifareUltralight",
+      "android.nfc.tech.Ndef"
+    ],
+    "publicMetadata": {
+      "atqaHex": "0x0044",
+      "sakHex": "0x00",
+      "atrHex": null,
+      "protocol": "ISO_14443_3A",
+      "reportedMemoryBytes": 504,
+      "reportedSectorCount": null,
+      "historicalBytesHex": null,
+      "additionalObservedFields": {
+        "tagScope": "standard_ndef_tag"
+      }
+    }
+  },
+  "ndef": {
+    "status": "readable",
+    "isWritableFlag": true,
+    "maxSizeBytes": 492,
+    "records": [
+      {
+        "tnf": "WELL_KNOWN",
+        "type": "T",
+        "id": null,
+        "payloadByteLength": 24,
+        "decodedPreview": "Workbench NDEF Test Tag",
+        "languageCode": "en"
+      }
+    ]
+  },
+  "readOperationsPerformed": [
+    {
+      "operationId": "android_ndef_read",
+      "description": "Read public NDEF message from standard writable NFC tag.",
+      "standardOrApi": "android.nfc.tech.Ndef.getNdefMessage",
+      "succeeded": true,
+      "protectedAccessAttempted": false,
+      "writeAttempted": false
+    }
+  ],
+  "errorsAndLimitations": [],
+  "compatibilityAssessment": {
+    "status": "ndef_readable",
+    "cardDetectionSucceeded": true,
+    "publicContentReadable": true,
+    "protectedContentAccessible": false,
+    "writeEligibleInTestLab": true,
+    "summary": "Standard writable NDEF tag with 1 readable text record.",
+    "observedBasis": [
+      "7-byte UID (masked)",
+      "Public NDEF Tech class present with 1 readable text record"
+    ]
+  },
+  "authorizationContext": {
+    "mode": "read_only_inspection",
+    "operatorAuthorized": false,
+    "disclaimer": "Standard NFC tag diagnostic record. Raw UID is excluded by default."
+  }
+}

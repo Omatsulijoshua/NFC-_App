@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "1.0.0",
+  "reportType": "nfc_tag_diagnostic",
+  "scanId": "fixture-windows-acr1552u-mock-001",
+  "capturedAtUtc": "2026-12-08T00:01:00Z",
+  "platform": "windows",
+  "appVersion": "1.0.0",
+  "host": {
+    "osName": "Windows",
+    "osVersion": "10.0.26300.0",
+    "apiLevel": null,
+    "deviceManufacturer": null,
+    "deviceModel": null,
+    "architecture": "x64"
+  },
+  "reader": {
+    "source": "mock",
+    "readerName": "ACS ACR1552U PICC Reader 0 (Simulated Mock)",
+    "readerModel": "ACS ACR1552U",
+    "firmwareVersion": null,
+    "connectionMode": "simulated",
+    "isConnected": true
+  },
+  "nfcState": {
+    "hardwareSupported": true,
+    "enabled": true,
+    "pcscServiceStatus": "running",
+    "scanMode": "simulated"
+  },
+  "card": {
+    "cardDetected": true,
+    "uidMasked": "C2:A6:••:••",
+    "uidByteLength": 4,
+    "rawUidIncluded": false,
+    "rawUid": null,
+    "userCardLabel": "Simulated Reference Scan — Not Live Hardware",
+    "technologies": [
+      "PC_SC_CONTACTLESS",
+      "ISO_14443_A_STORAGE_CARD_ATR"
+    ],
+    "publicMetadata": {
+      "atqaHex": null,
+      "sakHex": null,
+      "atrHex": "3B8F8001804F0CA000000306030001000000006A",
+      "protocol": "T=1",
+      "reportedMemoryBytes": null,
+      "reportedSectorCount": null,
+      "historicalBytesHex": "804F0CA00000030603000100000000",
+      "additionalObservedFields": {
+        "dataSource": "mock_fixture"
+      }
+    }
+  },
+  "ndef": {
+    "status": "not_attempted",
+    "isWritableFlag": null,
+    "maxSizeBytes": null,
+    "records": []
+  },
+  "readOperationsPerformed": [
+    {
+      "operationId": "pcsc_status_atr",
+      "description": "Simulated retrieval of PC/SC ATR and active protocol without authentication.",
+      "standardOrApi": "Windows PC/SC SCardStatus (Simulated)",
+      "succeeded": true,
+      "protectedAccessAttempted": false,
+      "writeAttempted": false
+    }
+  ],
+  "errorsAndLimitations": [
+    {
+      "code": "MOCK_FIXTURE_ONLY",
+      "severity": "warning",
+      "message": "Simulated Windows PC/SC fixture used for contract validation. Physical ACS ACR1552U hardware testing is pending."
+    }
+  ],
+  "compatibilityAssessment": {
+    "status": "detected_public_metadata_only",
+    "cardDetectionSucceeded": true,
+    "publicContentReadable": false,
+    "protectedContentAccessible": false,
+    "writeEligibleInTestLab": false,
+    "summary": "Simulated PC/SC tag detection with public ATR metadata only.",
+    "observedBasis": [
+      "Simulated PC/SC T=1 session",
+      "PC/SC contactless ATR observed",
+      "4-byte UID (masked)"
+    ]
+  },
+  "authorizationContext": {
+    "mode": "read_only_inspection",
+    "operatorAuthorized": false,
+    "disclaimer": "Mock diagnostic fixture for schema validation only. Raw UID is excluded by default."
+  }
+}

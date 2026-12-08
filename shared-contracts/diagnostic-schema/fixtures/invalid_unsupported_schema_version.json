@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "2.0.0",
+  "reportType": "nfc_tag_diagnostic",
+  "scanId": "fixture-invalid-schema-version-001",
+  "capturedAtUtc": "2026-12-08T00:03:30Z",
+  "platform": "windows",
+  "appVersion": "1.0.0",
+  "host": {
+    "osName": "Windows",
+    "osVersion": "10.0.26300.0",
+    "apiLevel": null,
+    "deviceManufacturer": null,
+    "deviceModel": null,
+    "architecture": "x64"
+  },
+  "reader": {
+    "source": "mock",
+    "readerName": "Mock Reader",
+    "readerModel": null,
+    "firmwareVersion": null,
+    "connectionMode": "simulated",
+    "isConnected": true
+  },
+  "nfcState": {
+    "hardwareSupported": true,
+    "enabled": true,
+    "pcscServiceStatus": "running",
+    "scanMode": "simulated"
+  },
+  "card": {
+    "cardDetected": false,
+    "uidMasked": null,
+    "uidByteLength": null,
+    "rawUidIncluded": false,
+    "rawUid": null,
+    "userCardLabel": null,
+    "technologies": [],
+    "publicMetadata": {
+      "atqaHex": null,
+      "sakHex": null,
+      "atrHex": null,
+      "protocol": null,
+      "reportedMemoryBytes": null,
+      "reportedSectorCount": null,
+      "historicalBytesHex": null,
+      "additionalObservedFields": {}
+    }
+  },
+  "ndef": {
+    "status": "not_attempted",
+    "isWritableFlag": null,
+    "maxSizeBytes": null,
+    "records": []
+  },
+  "readOperationsPerformed": [],
+  "errorsAndLimitations": [],
+  "compatibilityAssessment": {
+    "status": "unsupported_or_no_card",
+    "cardDetectionSucceeded": false,
+    "publicContentReadable": false,
+    "protectedContentAccessible": false,
+    "writeEligibleInTestLab": false,
+    "summary": "Negative test fixture with unsupported schema version.",
+    "observedBasis": []
+  },
+  "authorizationContext": {
+    "mode": "read_only_inspection",
+    "operatorAuthorized": false,
+    "disclaimer": "Negative test fixture."
+  }
+}

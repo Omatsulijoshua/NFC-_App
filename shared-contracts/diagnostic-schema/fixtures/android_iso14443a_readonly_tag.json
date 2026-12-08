@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "1.0.0",
+  "reportType": "nfc_tag_diagnostic",
+  "scanId": "fixture-android-iso14443a-readonly-001",
+  "capturedAtUtc": "2026-12-08T00:00:00Z",
+  "platform": "android",
+  "appVersion": "1.0.0",
+  "host": {
+    "osName": "Android",
+    "osVersion": "9",
+    "apiLevel": 28,
+    "deviceManufacturer": "Samsung",
+    "deviceModel": "SM-G950F",
+    "architecture": "arm64-v8a"
+  },
+  "reader": {
+    "source": "android_builtin_nfc",
+    "readerName": "Built-in Android NFC Controller",
+    "readerModel": null,
+    "firmwareVersion": null,
+    "connectionMode": "builtin",
+    "isConnected": true
+  },
+  "nfcState": {
+    "hardwareSupported": true,
+    "enabled": true,
+    "pcscServiceStatus": "not_applicable",
+    "scanMode": "foreground_reader_mode"
+  },
+  "card": {
+    "cardDetected": true,
+    "uidMasked": "C2:A6:••:••",
+    "uidByteLength": 4,
+    "rawUidIncluded": false,
+    "rawUid": null,
+    "userCardLabel": "Reference ISO 14443-A Tag",
+    "technologies": [
+      "android.nfc.tech.NfcA",
+      "android.nfc.tech.MifareClassic",
+      "android.nfc.tech.NdefFormatable"
+    ],
+    "publicMetadata": {
+      "atqaHex": "0x0400",
+      "sakHex": "0x08",
+      "atrHex": null,
+      "protocol": "ISO_14443_3A",
+      "reportedMemoryBytes": 1024,
+      "reportedSectorCount": 16,
+      "historicalBytesHex": null,
+      "additionalObservedFields": {
+        "mifareClassicApiExposed": "true"
+      }
+    }
+  },
+  "ndef": {
+    "status": "ndef_formatable_no_public_ndef",
+    "isWritableFlag": null,
+    "maxSizeBytes": null,
+    "records": []
+  },
+  "readOperationsPerformed": [
+    {
+      "operationId": "android_tag_tech_discovery",
+      "description": "Enumerated Android Tag technology classes in foreground reader mode.",
+      "standardOrApi": "android.nfc.Tag.getTechList",
+      "succeeded": true,
+      "protectedAccessAttempted": false,
+      "writeAttempted": false
+    },
+    {
+      "operationId": "android_nfca_public_params",
+      "description": "Read ISO 14443-3A ATQA, SAK, and UID byte length without authentication.",
+      "standardOrApi": "android.nfc.tech.NfcA",
+      "succeeded": true,
+      "protectedAccessAttempted": false,
+      "writeAttempted": false
+    }
+  ],
+  "errorsAndLimitations": [
+    {
+      "code": "NO_READABLE_NDEF",
+      "severity": "info",
+      "message": "No readable NDEF records were detected on this tag."
+    },
+    {
+      "code": "PROTECTED_SECTORS_NOT_READ",
+      "severity": "info",
+      "message": "Protected memory sectors are not authenticated or read by NFC Tag Workbench."
+    }
+  ],
+  "compatibilityAssessment": {
+    "status": "detected_public_metadata_only",
+    "cardDetectionSucceeded": true,
+    "publicContentReadable": false,
+    "protectedContentAccessible": false,
+    "writeEligibleInTestLab": false,
+    "summary": "ISO 14443-A tag detected with public metadata only. No public NDEF message is present.",
+    "observedBasis": [
+      "4-byte UID (masked)",
+      "ATQA 0x0400 and SAK 0x08",
+      "No readable NDEF records"
+    ]
+  },
+  "authorizationContext": {
+    "mode": "read_only_inspection",
+    "operatorAuthorized": false,
+    "disclaimer": "General-purpose NFC tag diagnostic containing observed public metadata only. Raw UID is excluded by default and no protected memory sectors were accessed."
+  }
+}

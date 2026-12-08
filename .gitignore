@@ -1,22 +1,31 @@
-# Android & Gradle build outputs
-.gradle/
+# Build outputs
+bin/
+obj/
 build/
-app/build/
-captures/
-.externalNativeBuild/
-.cxx/
+.gradle/
+out/
+
+# Local environment & IDE files
 local.properties
-
-# Android Studio / IntelliJ IDEA
 .idea/
+.vs/
+*.user
+*.suo
 *.iml
-*.ipr
-*.iws
+.DS_Store
+Thumbs.db
 
-# Never commit signing keys or keystore credentials
+# Sensitive local files (never commit keys, secrets, or local DBs)
 *.jks
 *.keystore
 keystore.properties
-signing.properties
-*.pk8
-*.pem
+*.pfx
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+.env
+.env.*
+
+# Local working prompt (excluded from repository)
+nfc_transport_workbench_prompt.md
