@@ -45,9 +45,12 @@ Designed for **all compatible 13.56 MHz NFC cards and tags** — including NFC s
 ├── shared-contracts/
 │   └── diagnostic-schema/    # Versioned JSON schema (1.0.0) & cross-platform test fixtures
 ├── play-store-assets/        # 512x512 icon, 1024x500 banner, Galaxy S8 screenshots & Play Console copy
+├── privacy-site/             # Static privacy policy website deployed to Netlify
 ├── scripts/                  # Signed Play Store AAB build helper
 └── docs/                     # Architecture, compatibility matrix, Privacy Policy & Play Store guide
 ```
+
+Live Privacy Policy (Netlify): https://nfc-tag-workbench-privacy.netlify.app/privacy-policy.html
 
 ---
 

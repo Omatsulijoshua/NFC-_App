@@ -29,3 +29,6 @@ keystore.properties
 
 # Local working prompt (excluded from repository)
 nfc_transport_workbench_prompt.md
+
+# Netlify local link state
+.netlify/

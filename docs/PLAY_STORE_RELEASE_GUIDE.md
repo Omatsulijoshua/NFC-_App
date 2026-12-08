@@ -10,13 +10,11 @@
 
 ---
 
-## 2. Enable Your Free Privacy Policy URL (GitHub Pages)
+## 2. Live Privacy Policy URL (Netlify)
 
-1. Open your GitHub repository: `https://github.com/Omatsulijoshua/NFC-_App`
-2. Go to **Settings → Pages**.
-3. Under **Build and deployment**, select **Deploy from a branch**, choose **`main`** and folder **`/docs`**, then click **Save**.
-4. Within 1–2 minutes your live HTTPS Privacy Policy URL will be:
-   `https://omatsulijoshua.github.io/NFC-_App/privacy-policy.html`
+Hosted publicly via Netlify (`privacy-site/`):
+- **Landing page:** `https://nfc-tag-workbench-privacy.netlify.app/`
+- **Privacy Policy URL:** `https://nfc-tag-workbench-privacy.netlify.app/privacy-policy.html`
 
 ---
 

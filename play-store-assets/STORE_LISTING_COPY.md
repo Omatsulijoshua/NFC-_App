@@ -48,7 +48,7 @@ SUPPORTED MEDIA
 
 | Section | Recommended Value |
 | --- | --- |
-| **Privacy Policy URL** | `https://omatsulijoshua.github.io/NFC-_App/privacy-policy.html` |
+| **Privacy Policy URL** | `https://nfc-tag-workbench-privacy.netlify.app/privacy-policy.html` |
 | **Ads** | **Yes, my app contains ads** |
 | **Advertising ID** | **Yes** (`Advertising or marketing`, `Analytics`, `Fraud prevention, security, and compliance`) |
 | **Data Safety** | **Yes** — Google Mobile Ads SDK collects/shares **Device or other IDs (Advertising ID)**, **Approximate location** (IP-derived), **App activity (App interactions)**, and **App info and performance (Diagnostics/Crash logs)** for Advertising/Marketing, Analytics, and Fraud prevention; encrypted in transit. |
